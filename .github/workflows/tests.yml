@@ -26,7 +26,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - run: dotnet test Server/Arena.slnx
+      - name: Server tests
+        run: |
+          set -o pipefail
+          dotnet test Server/Arena.slnx | tee test.log
+      - name: Show the failed tests as an annotation
+        if: failure() && hashFiles('test.log') != ''
+        run: echo "::error::$(grep -A 10 -E '^ *Failed |error ' test.log | head -60 | sed ':a;N;$!ba;s/\n/%0A/g')"
       - run: docker build -f Server/Dockerfile -t arena-server .
       - name: Load test against the container
         run: |

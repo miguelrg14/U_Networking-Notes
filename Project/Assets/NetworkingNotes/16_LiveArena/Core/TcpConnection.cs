@@ -17,6 +17,7 @@ namespace NetworkingNotes.D16_LiveArena
         private const int MaxUnread = 256;
         private const int MaxUnsent = 128;
         private const int GoodbyeMilliseconds = 1000;
+        private const int SendBufferBytes = 32 * 1024;
 
         private readonly Socket socket;
         private readonly NetworkStream stream;
@@ -31,6 +32,8 @@ namespace NetworkingNotes.D16_LiveArena
             this.socket = socket;
             // Small messages leave at once instead of waiting to be joined with the next one (Nagle)
             socket.NoDelay = true;
+            // Linux lets this buffer grow to megabytes, which would hide a slow client from the queue for minutes
+            socket.SendBufferSize = SendBufferBytes;
             stream = new NetworkStream(socket, ownsSocket: true);
             reading = ReadLoop();
         }
