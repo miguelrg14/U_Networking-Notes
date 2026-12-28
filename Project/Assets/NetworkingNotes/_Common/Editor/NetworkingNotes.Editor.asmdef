@@ -1,0 +1,5 @@
+{
+    "name": "NetworkingNotes.Editor",
+    "references": [ "NetworkingNotes.Demos" ],
+    "includePlatforms": [ "Editor" ]
+}

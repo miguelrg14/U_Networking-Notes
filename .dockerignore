@@ -1,0 +1,6 @@
+**
+!CoreTests/Core/*.csproj
+!Project/Assets/NetworkingNotes/**/*.cs
+!Server/**
+**/bin
+**/obj

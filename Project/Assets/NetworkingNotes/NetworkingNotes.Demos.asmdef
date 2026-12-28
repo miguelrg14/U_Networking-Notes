@@ -1,0 +1,4 @@
+{
+    "name": "NetworkingNotes.Demos",
+    "references": [ "NetworkingNotes.Core" ]
+}

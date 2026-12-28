@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../CoreTests/Core/Core.csproj" />
+  <Project Path="Arena.Server/Arena.Server.csproj" />
+  <Project Path="Arena.LoadTest/Arena.LoadTest.csproj" />
+  <Project Path="Arena.Tests/Arena.Tests.csproj" />
+</Solution>
